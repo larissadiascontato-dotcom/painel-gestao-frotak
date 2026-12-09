@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Painel Frotak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE work: painel de acompanhamento mostrado aos sócios toda sexta
+   IDEA quadro de operação por área, com as mesmas raias coloridas dos desenhos dos fluxos
+   PICTURE linha do tempo das 7 entregas em 8 semanas + quadro de fluxos por área com a cor de cada área
+   COLOUR branco, preto Frotak #111, verde Frotak #6BB51E para avanço; cores fixas das áreas só como identificação
+   TYPE Inter 800 nos títulos e números, Inter no texto
+   LAYOUT faixa preta com marca e abas; título com a conclusão; números; linha do tempo; quadro por área */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1110);--ink:light-dark(#111111,#eef1ec);--soft:light-dark(#5b605a,#a7ada4);--line:light-dark(#e3e6e0,#2a2e29);--panel:light-dark(#f6f8f4,#171a16);--green:#6BB51E;--greenink:light-dark(#3f7a0c,#8fd24a);--warn:light-dark(#fff3c4,#3a3212);--warnink:light-dark(#7a5c00,#ffd84a);--black:#111111;--bar:light-dark(#111111,#cfd3cc)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--black);color:#fff;position:sticky;top:0;z-index:5;border-bottom:3px solid var(--green)}
+.top{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-block:12px}
+.brand{font-weight:800;font-size:26px;letter-spacing:-.03em;color:var(--green);text-decoration:none}
+.brand small{color:#cfd3cc;font-weight:500;font-size:14px;letter-spacing:0;margin-left:10px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{color:#d8dcd5;text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:6px}
+nav a:hover{background:#222}
+nav a.on{background:var(--green);color:#0b1405}
+main{padding-block:28px 64px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;font-weight:800;max-width:920px}
+h2{font-size:22px;letter-spacing:-.01em;margin:0 0 4px;font-weight:800}
+h3{font-size:16px;margin:0;font-weight:700}
+.sub{color:var(--soft);margin:0 0 24px;max-width:820px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:28px}
+.kpi{background:var(--bg);padding:16px 18px}
+.kpi b{display:block;font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--soft)}
+.kpi.warn{background:var(--warn)}
+.kpi.warn b{color:var(--warnink)}
+.sec{margin-top:40px}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.gantt{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.grow{display:grid;grid-template-columns:minmax(150px,250px) minmax(0,1fr);gap:14px;align-items:center;padding:7px 0;font-size:14px}
+.grow .nm small{display:block;color:var(--soft);font-size:13px}
+.track{position:relative;height:24px;background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),var(--line) calc(12.5% - 1px) 12.5%)}
+.bar{position:absolute;top:3px;bottom:3px;border-radius:4px;background:var(--bar);opacity:.85}
+.bar.validacao,.bar.validado{background:#ffd84a;opacity:1}
+.bar.entregue{background:var(--green);opacity:1}
+.now{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--green)}
+.weeks{display:grid;grid-template-columns:repeat(8,1fr);font-size:12px;color:var(--soft);text-align:center}
+.weeks .cur{color:var(--greenink);font-weight:800}
+.vgcard{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;margin-bottom:16px}
+.vgcard img{display:block;width:100%;height:100%;object-fit:cover;object-position:left center;background:#fff;max-height:240px}
+.vgcard div{padding:16px 18px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.vgcard:hover{border-color:var(--green)}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.area{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.area>header{position:static;border:0;padding:10px 14px;color:#fff;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.area>header h3{font-size:15px}
+.area>header span{font-size:13px;opacity:.9;white-space:nowrap}
+.area ul{list-style:none;margin:0;padding:6px 14px 12px;flex:1}
+.area li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:start}
+.area li:last-child{border-bottom:0}
+.area li small{display:block;color:var(--soft);font-size:13px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.st-planejado{background:light-dark(#eceee9,#262925);color:var(--soft)}
+.st-levantando,.st-desenhando{background:light-dark(#e3f1d2,#24331a);color:var(--greenink)}
+.st-validacao,.st-validado{background:var(--warn);color:var(--warnink)}
+.st-entregue{background:var(--green);color:#0b1405}
+.pend{background:var(--warn);color:var(--warnink)}
+.done{background:color-mix(in srgb,var(--green) 22%,transparent);color:var(--greenink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{padding:12px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;align-items:start}
+.date{font-size:13px;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:2px}
+.empty{color:var(--soft);font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;border-radius:99px;cursor:pointer;min-height:40px}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dep{margin-bottom:32px}
+.dephead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end;border-bottom:4px solid;padding-bottom:8px;margin-bottom:14px}
+.dephead p{margin:0;color:var(--soft);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-left:5px solid;border-radius:10px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:15px;line-height:1.35}
+.meta{font-size:13px;color:var(--soft);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.steps i{height:6px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--green)}
+.tag{font-size:12px;font-weight:600;color:var(--soft)}
+.btn{font:600 14px Inter,sans-serif;border:1px solid var(--ink);background:var(--bg);color:var(--ink);padding:7px 12px;border-radius:6px;cursor:pointer;align-self:flex-start}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.lock{font-size:13px;color:var(--soft)}
+.figbox{border:1px solid var(--line);border-radius:10px;overflow-x:auto;background:#fff}
+.figbox img{display:block;width:100%;min-width:900px;height:auto}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:var(--black);color:#fff;text-align:left;padding:9px 10px;font-weight:600}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.weekgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.week{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.week.cur{border-color:var(--green);box-shadow:inset 0 4px 0 var(--green)}
+.week.past{opacity:.7}
+.week b.n{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.week ul{margin:0;padding-left:18px;font-size:14px}
+.week .ap{font-size:13px;color:var(--soft);margin-top:auto;border-top:1px solid var(--line);padding-top:8px}
+.passos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:p}
+.passo{border-top:4px solid var(--green);padding-top:10px;font-size:14px}
+.passo b{display:block;font-size:15px;margin-bottom:4px}
+dialog{border:0;border-radius:12px;padding:0;width:min(1200px,94vw);max-width:94vw;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dlg{padding:18px 20px 20px}
+.close{float:right;font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer}
+.hero{background:var(--black);color:#fff;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);margin-top:-28px;padding-block:clamp(36px,6vw,72px);position:relative;overflow:hidden}
+.hero .in{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));position:relative}
+.hero .kick{color:var(--green);font-weight:700;font-size:15px;margin:0 0 10px}
+.hero h1{font-size:clamp(32px,5vw,56px);max-width:900px;margin-bottom:18px}
+.hero p.obj{font-size:clamp(17px,1.6vw,20px);color:#e3e7df;max-width:760px;margin:0 0 12px}
+.hero p.esc{font-size:15px;color:#aab1a6;max-width:760px;margin:0}
+.hero svg.road{position:absolute;right:0;bottom:0;width:min(520px,45%);height:auto;opacity:.9}
+.res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px}
+.res div{border-top:4px solid var(--green);padding-top:12px}
+.res b{display:block;font-size:18px;margin-bottom:6px;letter-spacing:-.01em}
+.res span{color:var(--soft);font-size:15px}
+.route{position:relative;margin-top:18px}
+.route svg{display:block;width:100%;height:90px}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.phase{border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.phase.atual{border:2px solid var(--green);background:color-mix(in srgb,var(--green) 7%,var(--bg))}
+.phase .num{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--ink)}
+.phase.atual .num{color:var(--greenink)}
+.phase h3{font-size:19px;line-height:1.2}
+.phase p{margin:0;color:var(--soft);font-size:15px}
+.phase ul{margin:4px 0 0;padding-left:18px;font-size:15px}
+.phase li{margin:3px 0}
+.construcao{display:flex;gap:14px;align-items:center;border:2px dashed var(--line);border-radius:12px;padding:16px 18px;margin-bottom:28px;background:var(--panel)}
+.construcao b{font-size:17px}
+.areagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.areacard{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.areacard header{position:static;border:0;padding:14px 16px;color:#fff}
+.areacard header h3{font-size:17px}
+.areacard div{padding:12px 16px;font-size:14px;color:var(--soft)}
+@media(max-width:1000px){.res{grid-template-columns:repeat(2,minmax(0,1fr))}.phases{grid-template-columns:repeat(2,minmax(0,1fr))}.route{display:none}}
+@media(max-width:560px){.res,.phases{grid-template-columns:minmax(0,1fr)}.hero svg.road{display:none}}
+footer{background:var(--black);color:#cfd3cc;font-size:13px;padding-block:18px}
+footer b{color:var(--green);font-size:18px;letter-spacing:-.03em;margin-right:10px}
+@media(max-width:900px){.passos{grid-template-columns:minmax(0,1fr)}.passo{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px}}
+@media(max-width:760px){.two,.vgcard{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}nav{margin-left:0}}
+@media(max-width:560px){.grow{grid-template-columns:minmax(0,1fr);gap:4px}.passo{grid-template-columns:minmax(0,1fr);gap:0}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:600}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#visao-geral">frotak<small>Painel de Gestão Organizacional</small></a>
+    <nav id="nav">
+      <a href="#visao-geral">Visão geral</a>
+      <a href="#jornada">Jornada do cliente</a>
+      <a href="#fluxos">Fluxos por área</a>
+      <a href="#cronograma" id="navcron">Cronograma</a>
+      <a href="#rotinas">Rotinas</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="app">Carregando o painel…</main>
+<footer><div class="wrap"><b>frotak</b><span id="foot"></span></div></footer>
+<dialog id="dlg"><div class="dlg" id="dlgbody"></div></dialog>
+<script src="dados.js"></script>
+<script>
+{
+const D = window.FROTAK;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const ORDEM = Object.keys(D.status);
+const av = s => (D.status[s] || {avanco:0}).avanco;
+const nomeSt = s => (D.status[s] || {nome:s}).nome;
+const FEITO = s => s === "entregue";
+const pct = x => Math.round(x * 100) + "%";
+const fdata = iso => { const [y,m,d] = iso.split("-"); return d + "/" + m; };
+const media = a => a.length ? a.reduce((x,y) => x + y, 0) / a.length : 0;
+const dt = iso => { const [y,m,d] = iso.split("-").map(Number); return new Date(y, m-1, d); };
+const hoje = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const semana = () => Math.min(8, Math.max(1, Math.floor((hoje() - dt(D.inicio)) / 864e5 / 7) + 1));
+const diasFim = () => Math.max(0, Math.round((dt(D.fim) - hoje()) / 864e5));
+const area = id => D.areas.find(a => a.id === id);
+const podeVer = f => !!f.desenho && (f.mostrarDesenho || f.status === "validado" || f.status === "entregue");
+const passos = f => { const k = ORDEM.indexOf(f.status); return `<div class="steps" title="${esc(nomeSt(f.status))}">${[1,2,3,4,5].map(i => `<i class="${i <= k ? "on" : ""}"></i>`).join("")}</div>`; };
+const pill = s => `<span class="pill st-${esc(s)}">${esc(nomeSt(s))}</span>`;
+const quando = f => f.aDecidir ? "Prazo a decidir" : `Levantar sem. ${f.levantar} · validar sem. ${f.validar}`;
+let filtro = "todos";
+
+function visao(){
+  const truck = `<g transform="translate(-34,-30)"><rect x="0" y="6" width="44" height="22" rx="3" fill="#6BB51E"/><path d="M44 12h12l8 9v7H44z" fill="#ffffff"/><rect x="48" y="15" width="8" height="6" rx="1" fill="#111111"/><circle cx="12" cy="30" r="5" fill="#111111" stroke="#ffffff" stroke-width="2"/><circle cx="54" cy="30" r="5" fill="#111111" stroke="#ffffff" stroke-width="2"/></g>`;
+  const F = D.fases, cur = Math.max(0, F.findIndex(f => f.status === "atual"));
+  const xs = F.map((_,i) => 12.5 + i * 25);
+  return `
+  <section class="hero"><div class="in">
+    <p class="kick">Consultoria de Gestão Organizacional</p>
+    <h1>Estruturar para crescer com clareza</h1>
+    <p class="obj"><b>Objetivo:</b> ${esc(D.objetivo)}</p>
+  </div></section>
+  <section><div class="sechead" style="margin-top:36px"><h2>O que vamos alcançar</h2></div>
+    <div class="res" style="margin-top:8px">${D.resultados.map(r => `<div><b>${esc(r.titulo)}</b><span>${esc(r.texto)}</span></div>`).join("")}</div>
+  </section>
+  <section class="sec">
+    <div class="sechead"><h2>As fases do projeto</h2><span class="legend"><span><i style="background:var(--green)"></i>Fase em andamento</span></span></div>
+    <div class="route"><svg viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0" y="46" width="1000" height="22" fill="#2b2f2a"/>
+      <line x1="0" y1="57" x2="1000" y2="57" stroke="#ffffff" stroke-width="2" stroke-dasharray="18 14"/>
+      <rect x="0" y="46" width="${xs[cur]*10}" height="22" fill="#6BB51E" opacity=".9"/>
+      ${xs.map((x,i) => `<circle cx="${x*10}" cy="57" r="15" fill="${i <= cur ? "#6BB51E" : "#ffffff"}" stroke="#111111" stroke-width="3"/><text x="${x*10}" y="62" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="15" fill="#111111">${i+1}</text>`).join("")}
+      <g transform="translate(${xs[cur]*10},40)">${truck}</g>
+    </svg></div>
+    <div class="phases">${F.map(f => `<div class="phase ${f.status === "atual" ? "atual" : ""}">
+      <span class="num">${f.n}</span>${f.status === "atual" ? `<span class="pill st-entregue" style="align-self:flex-start">Em andamento</span>` : ""}
+      <h3>${esc(f.nome)}</h3><p>${esc(f.desc)}</p>
+      <ul>${f.itens.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}</div>
+  </section>
+  <section class="sec"><h2>Como cada fluxo é construído</h2><p class="sub" style="margin:4px 0 0">O desenho de um fluxo só é apresentado depois que o seu dono valida.</p>
+    <div class="passos" style="margin-top:14px">${D.passos.map((p,i) => `<div class="passo"><b>${i+1}. ${esc(p.nome)}</b><span>${esc(p.desc)}</span></div>`).join("")}</div></section>`;
+}
+
+function jornada(){
+  const vg = D.fluxos.find(f => f.grupo === "vg");
+  if (!vg) return `<h1>Jornada do cliente</h1>`;
+  const etapas = [
+    ["Atrair","Campanhas nas redes e tráfego pago trazem a transportadora; o contato chega pelo WhatsApp comercial ou pelo simulador do site","Marketing","Comercial (SDR), com o contato e a origem"],
+    ["Vender","O SDR qualifica; o comercial faz demonstração, simulação de economia e proposta. Quem não avança volta para nutrição","Comercial","Administrativo, com a proposta aceita"],
+    ["Contratar","Contrato assinado e cliente cadastrado no financeiro","Administrativo e financeiro, com o comercial","Implantação (contrato e escopo) e financeiro (cobrança)"],
+    ["Implantar","Configuração da conta, personalização do plano, cadastro da frota e treinamento da equipe do cliente","Implantação","CS, quando o cliente está operando"],
+    ["Acompanhar","O CS acompanha uso e resultados. Problemas entram pelo CS, vão ao suporte e, se preciso, ao dev; o retorno ao cliente é sempre do CS. O financeiro cobra todo mês e avisa o CS se houver atraso","CS, suporte e dev, financeiro","Renovação, perto do fim do contrato"],
+    ["Renovar","O CS conduz a renovação. Se o cliente sai, o motivo é registrado e a cobrança encerrada","CS, financeiro","Novo ciclo ou encerramento"]];
+  return `<h1>Jornada do cliente: 6 etapas e 7 áreas, do anúncio à renovação</h1>
+  <p class="sub">${pill(vg.status)} ${esc(vg.notaDesenho || "")} Lê-se da esquerda para a direita; cada raia é uma área, com a mesma cor em todos os fluxos.</p>
+  ${podeVer(vg) ? `<div class="figbox"><img src="${esc(vg.desenho)}" alt="Mapa da jornada do cliente Frotak"></div>
+  <p class="lock" style="margin-top:8px">No celular, arraste a imagem para o lado. <a href="${esc(vg.desenho)}" target="_blank" rel="noopener">Abrir em tamanho original</a></p>` : `<p class="lock">O desenho aparece aqui depois da validação.</p>`}
+  <section class="sec"><h2>Etapas da jornada</h2><div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Etapa</th><th>O que acontece</th><th>Quem conduz</th><th>Passa para</th></tr></thead><tbody>
+  ${etapas.map((e,i) => `<tr><td data-l="Etapa"><b>${i+1} · ${esc(e[0])}</b></td><td data-l="O que">${esc(e[1])}</td><td data-l="Conduz">${esc(e[2])}</td><td data-l="Passa para">${esc(e[3])}</td></tr>`).join("")}</tbody></table></div></section>
+  <section class="sec"><h2>Cores das áreas</h2><div class="legend" style="margin-top:10px;font-size:14px"><span><i style="background:#6B7280"></i>Cliente</span>${D.areas.map(a => `<span><i style="background:${a.cor}"></i>${esc(a.nome)}</span>`).join("")}</div></section>`;
+}
+
+function fluxos(){
+  const vg = D.fluxos.find(f => f.grupo === "vg");
+  if (!D.exibir.fluxosPorArea) return `<h1>Fluxos por área</h1>
+  <p class="sub">Os fluxos de trabalho de cada área estão sendo levantados com os sócios. Cada desenho aparece aqui depois que o seu dono valida.</p>
+  <section class="dep"><div class="dephead" style="border-color:#111111"><div><h2>Visão geral</h2><p>A jornada do cliente de ponta a ponta</p></div></div>
+    ${vg ? `<div class="cards">${card(vg, {id:"vg", cor:"#111111"})}</div>` : ""}</section>
+  <div class="construcao"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3 34 32H2z" fill="#ffd84a" stroke="#111" stroke-width="2"/><rect x="16.5" y="13" width="3" height="10" fill="#111"/><rect x="16.5" y="25" width="3" height="3" fill="#111"/></svg><div><b>Em construção</b><br><span class="lock">Os fluxos de cada área entram aqui à medida que forem validados.</span></div></div>
+  <div class="areagrid">${D.areas.map(a => `<div class="areacard"><header style="background:${a.cor}"><h3>${esc(a.nome)}</h3></header><div>Sócio responsável: ${esc(a.dono)}</div></div>`).join("")}</div>`;
+  const ok = f => filtro === "todos" || (filtro === "feitos" && FEITO(f.status)) || (filtro === "andamento" && f.status !== "planejado" && !FEITO(f.status)) || (filtro === "planejados" && f.status === "planejado");
+  const bt = (k, t) => `<button data-filtro="${k}" class="${filtro === k ? "on" : ""}">${t}</button>`;
+  const grupos = [{id:"vg", nome:"Visão geral", cor:"#111111"}, ...D.areas];
+  return `<h1>Fluxos por área</h1>
+  <p class="sub">Cada fluxo passa por 5 passos: levantar, ouvir quem executa, desenhar, validar com o dono e entregar com o POP. O desenho só aparece aqui depois que o dono valida.</p>
+  <div class="filters">${bt("todos","Todos")}${bt("feitos","Entregues")}${bt("andamento","Em andamento")}${bt("planejados","Planejados")}</div>
+  ${grupos.map(g => { const all = g.id === "vg" ? D.fluxos.filter(f => f.grupo === "vg") : D.fluxos.filter(f => f.areas.includes(g.id)); const fs = all.filter(ok);
+    return `<section class="dep"><div class="dephead" style="border-color:${g.cor}"><div><h2>${esc(g.nome)}</h2><p>${g.dono ? "Sócio responsável: " + esc(g.dono) : "A jornada do cliente de ponta a ponta"}</p></div></div>
+    ${fs.length ? `<div class="cards">${fs.map(f => card(f, g)).join("")}</div>` : `<p class="empty">Nenhum fluxo desta área neste filtro.</p>`}</section>`; }).join("")}`;
+}
+function card(f, g){
+  const outras = f.areas.filter(x => x !== g.id).map(x => area(x).nome);
+  return `<div class="card" style="border-left-color:${g.cor}"><span class="tag">${esc(D.grupos[f.grupo].nome)}${outras.length ? " · com " + esc(outras.join(", ")) : ""}</span>
+  <h3>${esc(f.nome)}</h3>${passos(f)}
+  <div class="meta"><span>${f.aDecidir ? `<span class="pill pend">A decidir</span>` : pill(f.status)}</span><span>Dono: ${esc(f.dono)}</span></div>
+  ${podeVer(f) ? `<button class="btn" data-ver="${esc(f.cod)}">Ver desenho</button>` : `<span class="lock">Desenho disponível após a validação.</span>`}</div>`;
+}
+
+function cronograma(){
+  const sem = semana();
+  return `<h1>8 semanas, de ${D.semanas[0].de} a ${D.semanas[7].ate}: estamos na semana ${sem}</h1>
+  <p class="sub">A entrega é contínua: cada fluxo vai para a equipe logo depois de validado. Na última semana, tudo é reunido num índice único.</p>
+  <div class="weekgrid">${D.semanas.map(w => { const lev = D.fluxos.filter(f => f.levantar === w.n), val = D.fluxos.filter(f => f.validar === w.n);
+    return `<div class="week ${w.n === sem ? "cur" : w.n < sem ? "past" : ""}"><div class="sechead" style="margin:0"><b class="n">S${w.n}</b><span class="legend">${esc(w.de)} a ${esc(w.ate)}${w.n === sem ? " · agora" : ""}</span></div>
+    <h3>${esc(w.tema)}</h3>
+    ${lev.length ? `<div><span class="tag">Levantar</span><ul>${lev.map(f => `<li>${esc(f.grupo === "vg" ? "Jornada do cliente" : f.nome)}</li>`).join("")}</ul></div>` : ""}
+    ${val.length ? `<div><span class="tag">Validar com o dono</span><ul>${val.map(f => `<li>${esc(f.grupo === "vg" ? "Jornada do cliente" : f.nome)}</li>`).join("")}</ul></div>` : ""}
+    <div class="ap">Apresentação: ${esc(w.apresentacao)}</div></div>`; }).join("")}</div>
+  <section class="sec"><h2>Como cada fluxo é feito</h2><div class="passos" style="margin-top:14px">${D.passos.map((p,i) => `<div class="passo"><b>${i+1}. ${esc(p.nome)}</b><span>${esc(p.desc)}</span></div>`).join("")}</div></section>`;
+}
+
+function rotinas(){
+  const rs = D.rotinas.filter(r => r.existe || D.exibir.rotinasNovas);
+  return `<h1>Rotinas de gestão</h1><p class="sub">As reuniões que a Frotak já tem hoje, conforme o levantamento. Nas próximas etapas, cada uma ganha pauta fixa e objetivo claro.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Rotina</th><th>Quando</th><th>Quem participa</th></tr></thead><tbody>
+  ${rs.map(r => `<tr><td data-l="Rotina"><b>${esc(r.nome)}</b></td><td data-l="Quando">${esc(r.quando)}</td><td data-l="Quem">${esc(r.quem)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+const VIEWS = {"visao-geral":visao, jornada, fluxos, rotinas};
+if (D.exibir.cronograma) VIEWS.cronograma = cronograma; else document.getElementById("navcron").remove();
+const app = document.getElementById("app"), dlg = document.getElementById("dlg");
+function render(){
+  const v = (location.hash || "#visao-geral").slice(1), key = VIEWS[v] ? v : "visao-geral";
+  try { app.innerHTML = VIEWS[key](); } catch (e) { app.textContent = "Erro ao montar o painel: confira o arquivo dados.js (" + e.message + ")"; }
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + key));
+}
+function ver(cod){
+  const f = D.fluxos.find(x => x.cod === cod); if (!f || !podeVer(f)) return;
+  document.getElementById("dlgbody").innerHTML = `<button class="close" id="fechar">Fechar</button><h3>${esc(f.nome)}</h3><p class="lock" style="margin:4px 0 12px">Dono: ${esc(f.dono)} · ${esc(nomeSt(f.status))}</p><div class="figbox"><img src="${esc(f.desenho)}" alt="${esc(f.nome)}"></div>`;
+  try { dlg.showModal(); } catch (e) { dlg.setAttribute("open", ""); }
+}
+document.addEventListener("click", e => {
+  const v = e.target.closest("[data-ver]"); if (v) { ver(v.dataset.ver); return; }
+  const b = e.target.closest("[data-filtro]"); if (b) { filtro = b.dataset.filtro; render(); return; }
+  if (e.target.id === "fechar" || e.target === dlg) dlg.close();
+});
+document.getElementById("foot").textContent = "Painel de Gestão Organizacional · atualizado em " + fdata(D.atualizadoEm);
+addEventListener("hashchange", () => { render(); scrollTo(0, 0); });
+render();
+}
+</script>
+</body>
+</html>
