@@ -89,8 +89,8 @@ h3{font-size:16px;margin:0;font-weight:700}
 .card{border:1px solid var(--line);border-left:5px solid;border-radius:10px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
 .card h3{font-size:15px;line-height:1.35}
 .meta{font-size:13px;color:var(--soft);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
-.steps i{height:6px;border-radius:3px;background:var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.steps i{height:8px;cursor:help;border-radius:3px;background:var(--line)}
 .steps i.on{background:var(--green)}
 .tag{font-size:12px;font-weight:600;color:var(--soft)}
 .btn{font:600 14px Inter,sans-serif;border:1px solid var(--ink);background:var(--bg);color:var(--ink);padding:7px 12px;border-radius:6px;cursor:pointer;align-self:flex-start}
@@ -154,6 +154,7 @@ footer b{color:var(--green);font-size:18px;letter-spacing:-.03em;margin-right:10
 @media(max-width:560px){.grow{grid-template-columns:minmax(0,1fr);gap:4px}.passo{grid-template-columns:minmax(0,1fr);gap:0}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:600}}
 .tl{margin:0;padding-left:18px}.tl li{margin:2px 0}
 @media(max-width:560px){.stack td:has(.tl){display:block}.stack td:has(.tl)::before{display:block}}
+.feitos{font-size:12px;color:var(--soft);margin-top:-4px}
 </style>
 </head>
 <body>
@@ -190,7 +191,7 @@ const semana = () => Math.min(8, Math.max(1, Math.floor((hoje() - dt(D.inicio)) 
 const diasFim = () => Math.max(0, Math.round((dt(D.fim) - hoje()) / 864e5));
 const area = id => D.areas.find(a => a.id === id);
 const podeVer = f => !!f.desenho && (f.mostrarDesenho || f.status === "validado" || f.status === "entregue");
-const passos = f => { const k = ORDEM.indexOf(f.status); return `<div class="steps" title="${esc(nomeSt(f.status))}">${[1,2,3,4,5].map(i => `<i class="${i <= k ? "on" : ""}"></i>`).join("")}</div>`; };
+const passos = f => { const P = D.passos.slice(0, 4), k = Math.max(0, Math.min(4, ORDEM.indexOf(f.status))); return `<div class="steps">${P.map((p,i) => `<i class="${i < k ? "on" : ""}" title="${esc((i+1) + ". " + p.nome + (i < k ? " (concluído)" : ""))}"></i>`).join("")}</div><div class="feitos">${k ? P.slice(0, k).map(p => "✓ " + esc(p.nome)).join(" · ") : "Ainda não iniciado"}</div>`; };
 const pill = s => `<span class="pill st-${esc(s)}">${esc(nomeSt(s))}</span>`;
 const quando = f => f.aDecidir ? "Prazo a decidir" : `Levantar sem. ${f.levantar} · validar sem. ${f.validar}`;
 let filtro = "todos";
