@@ -229,10 +229,10 @@ function jornada(){
   if (!vg) return `<h1>Jornada do cliente</h1>`;
   const etapas = [
     ["Atrair","Campanhas nas redes e tráfego pago trazem a transportadora; o contato chega pelo WhatsApp comercial ou pelo simulador do site","Marketing","Comercial (SDR), com o contato e a origem"],
-    ["Vender","O SDR qualifica; o comercial faz demonstração, simulação de economia e proposta. Quem não avança volta para nutrição","Comercial","Administrativo, com a proposta aceita"],
-    ["Contratar","Contrato assinado e cliente cadastrado no financeiro","Administrativo e financeiro, com o comercial","Implantação (contrato e escopo) e financeiro (cobrança)"],
-    ["Implantar","Configuração da conta, personalização do plano, cadastro da frota e treinamento da equipe do cliente","Implantação","CS, quando o cliente está operando"],
-    ["Acompanhar","O CS acompanha uso e resultados. Problemas entram pelo CS, vão ao suporte e, se preciso, ao dev; o retorno ao cliente é sempre do CS. O financeiro cobra todo mês e avisa o CS se houver atraso","CS, suporte e dev, financeiro","Renovação, perto do fim do contrato"],
+    ["Vender","O SDR qualifica; o comercial faz demonstração, simulação de economia e proposta. Quem não aceita entra no remarketing por automações e volta a ser qualificado","Comercial","Comercial (contrato), com a proposta aceita"],
+    ["Contratar","O comercial envia o contrato para assinatura digital e confirma assinatura e pagamento. Depois cadastra o cliente no CRM e agenda a primeira reunião com a Implantação. O administrativo recebe os dados para gestão documental, controle do contrato, cobrança e renovação","Comercial, com o administrativo e financeiro","Implantação (reunião agendada, com resumo no card) e financeiro (cobrança)"],
+    ["Implantar","Se o cliente precisa, reunião de personalização e integrações. Depois, reunião de implantação: configura a conta, cadastra a frota e treina a equipe. Com o cliente implantado, ele entra na trilha de CS","Implantação","CS, com o cliente implantado"],
+    ["Acompanhar","O CS acompanha uso e resultados. Problemas entram pelo CS, vão ao suporte e, se preciso, ao dev; o retorno ao cliente é sempre do CS. Dúvida de uso vira novo treinamento. A cobrança mensal é do financeiro, não do CS","CS, suporte e dev, financeiro","Renovação, quando o financeiro avisa que o contrato está perto do fim"],
     ["Renovar","O CS conduz a renovação. Se o cliente sai, o motivo é registrado e a cobrança encerrada","CS, financeiro","Novo ciclo ou encerramento"]];
   return `<h1>Jornada do cliente: 6 etapas e 7 áreas, do anúncio à renovação</h1>
   <p class="sub">${pill(vg.status)} ${esc(vg.notaDesenho || "")} Lê-se da esquerda para a direita; cada raia é uma área, com a mesma cor em todos os fluxos.</p>

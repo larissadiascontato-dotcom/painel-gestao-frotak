@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3734 1300" width="3734" height="1300" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="ark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#333"/></marker><marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9CA3AF"/></marker><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B45309"/></marker></defs>
+<rect width="3734" height="1300" fill="#fff"/>
+<text x="24" y="36" font-size="22" font-weight="700" fill="#111">Jornada do cliente Frotak · visão geral</text>
+<text x="3710" y="36" font-size="13" fill="#6B7280" text-anchor="end">Versão 2 para validação · ajustada na reunião com os sócios · dez/2026</text>
+<path d="M174 70 H364 L376 94 L364 118 H174 L186 94 Z" fill="#111"/>
+<text x="275.0" y="100" font-size="16" font-weight="700" fill="#fff" text-anchor="middle"><tspan fill="#6BB51E">1</tspan>  ATRAIR</text>
+<path d="M376 70 H784 L796 94 L784 118 H376 L388 94 Z" fill="#111"/>
+<text x="586.0" y="100" font-size="16" font-weight="700" fill="#fff" text-anchor="middle"><tspan fill="#6BB51E">2</tspan>  VENDER</text>
+<path d="M796 70 H1324 L1336 94 L1324 118 H796 L808 94 Z" fill="#111"/>
+<text x="1066.0" y="100" font-size="16" font-weight="700" fill="#fff" text-anchor="middle"><tspan fill="#6BB51E">3</tspan>  CONTRATAR</text>
+<path d="M1336 70 H2488 L2500 94 L2488 118 H1336 L1348 94 Z" fill="#111"/>
+<text x="1918.0" y="100" font-size="16" font-weight="700" fill="#fff" text-anchor="middle"><tspan fill="#6BB51E">4</tspan>  IMPLANTAR</text>
+<path d="M2500 70 H3038 L3050 94 L3038 118 H2500 L2512 94 Z" fill="#111"/>
+<text x="2775.0" y="100" font-size="16" font-weight="700" fill="#fff" text-anchor="middle"><tspan fill="#6BB51E">5</tspan>  ACOMPANHAR</text>
+<path d="M3050 70 H3702 L3714 94 L3702 118 H3050 L3062 94 Z" fill="#111"/>
+<text x="3382.0" y="100" font-size="16" font-weight="700" fill="#fff" text-anchor="middle"><tspan fill="#6BB51E">6</tspan>  RENOVAR</text>
+<rect x="12" y="142" width="3710" height="118" fill="#F3F4F6" fill-opacity="0.45" stroke="#fff" stroke-width="3"/>
+<rect x="12" y="142" width="146" height="118" fill="#6B7280"/>
+<text x="85" y="206.0" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">CLIENTE</text>
+<rect x="12" y="260" width="3710" height="104" fill="#FEF3C7" fill-opacity="0.45" stroke="#fff" stroke-width="3"/>
+<rect x="12" y="260" width="146" height="104" fill="#D97706"/>
+<text x="85" y="317.0" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">MARKETING</text>
+<rect x="12" y="364" width="3710" height="272" fill="#EAF5DD" fill-opacity="0.45" stroke="#fff" stroke-width="3"/>
+<rect x="12" y="364" width="146" height="272" fill="#4E9A0F"/>
+<text x="85" y="505.0" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">COMERCIAL</text>
+<rect x="12" y="636" width="3710" height="118" fill="#DBEAFE" fill-opacity="0.45" stroke="#fff" stroke-width="3"/>
+<rect x="12" y="636" width="146" height="118" fill="#2563EB"/>
+<text x="85" y="691.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">ADMINISTRATIVO</text>
+<text x="85" y="708.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">E FINANCEIRO</text>
+<rect x="12" y="754" width="3710" height="240" fill="#CCFBF1" fill-opacity="0.45" stroke="#fff" stroke-width="3"/>
+<rect x="12" y="754" width="146" height="240" fill="#0D9488"/>
+<text x="85" y="879.0" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">IMPLANTAÇÃO</text>
+<rect x="12" y="994" width="3710" height="118" fill="#EDE9FE" fill-opacity="0.45" stroke="#fff" stroke-width="3"/>
+<rect x="12" y="994" width="146" height="118" fill="#7C3AED"/>
+<text x="85" y="1049.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">CS · SUCESSO</text>
+<text x="85" y="1066.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">DO CLIENTE</text>
+<rect x="12" y="1112" width="3710" height="118" fill="#FCE7F3" fill-opacity="0.45" stroke="#fff" stroke-width="3"/>
+<rect x="12" y="1112" width="146" height="118" fill="#DB2777"/>
+<text x="85" y="1176.0" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">SUPORTE E DEV</text>
+<line x1="374" y1="142" x2="374" y2="1230" stroke="#D1D5DB" stroke-dasharray="4 5"/>
+<line x1="794" y1="142" x2="794" y2="1230" stroke="#D1D5DB" stroke-dasharray="4 5"/>
+<line x1="1334" y1="142" x2="1334" y2="1230" stroke="#D1D5DB" stroke-dasharray="4 5"/>
+<line x1="2498" y1="142" x2="2498" y2="1230" stroke="#D1D5DB" stroke-dasharray="4 5"/>
+<line x1="3048" y1="142" x2="3048" y2="1230" stroke="#D1D5DB" stroke-dasharray="4 5"/>
+<rect x="194.0" y="172.0" width="156" height="58" rx="29.0" fill="#fff" stroke="#6B7280" stroke-width="2.5"/>
+<text x="272" y="197.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Procura solução</text>
+<text x="272" y="213.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">para gerir a frota</text>
+<rect x="194.0" y="281.0" width="156" height="62" rx="7" fill="#fff" stroke="#D97706" stroke-width="2.5"/>
+<rect x="194.0" y="281.0" width="6" height="62" rx="2" fill="#D97706"/>
+<text x="274" y="300.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Campanhas e</text>
+<text x="274" y="316.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">tráfego geram</text>
+<text x="274" y="332.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">o contato</text>
+<path d="M272 230.0 L272 281.0" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<path d="M272 343.0 L272 492 L377 492" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<rect x="377.0" y="461.0" width="156" height="62" rx="7" fill="#fff" stroke="#4E9A0F" stroke-width="2.5"/>
+<rect x="377.0" y="461.0" width="6" height="62" rx="2" fill="#4E9A0F"/>
+<text x="457" y="488.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">SDR qualifica</text>
+<text x="457" y="504.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">o lead</text>
+<rect x="582.0" y="461.0" width="156" height="62" rx="7" fill="#fff" stroke="#4E9A0F" stroke-width="2.5"/>
+<rect x="582.0" y="461.0" width="6" height="62" rx="2" fill="#4E9A0F"/>
+<text x="662" y="480.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Demonstração,</text>
+<text x="662" y="496.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">simulação de</text>
+<text x="662" y="512.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">economia e proposta</text>
+<path d="M533 492 L582 492" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<path d="M660 164.0 L716.0 201.0 L660 238.0 L604.0 201.0 Z" fill="#fff" stroke="#6B7280" stroke-width="2.5"/>
+<text x="660" y="197.5" font-size="12" font-weight="400" fill="#111" text-anchor="middle">Aceita a</text>
+<text x="660" y="213.5" font-size="12" font-weight="400" fill="#111" text-anchor="middle">proposta?</text>
+<path d="M660 461 L660 238.0" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<rect x="465.0" y="381.0" width="150" height="62" rx="7" fill="#fff" stroke="#4E9A0F" stroke-width="2.5"/>
+<rect x="465.0" y="381.0" width="6" height="62" rx="2" fill="#4E9A0F"/>
+<text x="542" y="408.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Remarketing</text>
+<text x="542" y="424.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">por automações</text>
+<rect x="575.0" y="372.0" width="40" height="18" rx="9" fill="#6BB51E"/><text x="595.0" y="385.5" font-size="11" font-weight="700" fill="#0b1405" text-anchor="middle">novo</text>
+<path d="M604 201.0 L540 201.0 L540 381" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<text x="550" y="193.0" font-size="11.5" font-style="italic" fill="#555" text-anchor="start">não</text>
+<path d="M465 412 L440 412 L440 461" fill="none" stroke="#9CA3AF" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arg)"/>
+<text x="432" y="452" font-size="11.5" font-style="italic" fill="#9CA3AF" text-anchor="end">volta a qualificar</text>
+<rect x="796.0" y="461.0" width="168" height="62" rx="7" fill="#fff" stroke="#4E9A0F" stroke-width="2.5"/>
+<rect x="796.0" y="461.0" width="6" height="62" rx="2" fill="#4E9A0F"/>
+<text x="882" y="488.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Envia o contrato para</text>
+<text x="882" y="504.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">assinatura digital</text>
+<rect x="924.0" y="452.0" width="40" height="18" rx="9" fill="#6BB51E"/><text x="944.0" y="465.5" font-size="11" font-weight="700" fill="#0b1405" text-anchor="middle">novo</text>
+<path d="M716 201.0 L880 201.0 L880 461" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<text x="724" y="193.0" font-size="11.5" font-style="italic" fill="#555" text-anchor="start">sim</text>
+<rect x="987.0" y="461.0" width="156" height="62" rx="7" fill="#fff" stroke="#4E9A0F" stroke-width="2.5"/>
+<rect x="987.0" y="461.0" width="6" height="62" rx="2" fill="#4E9A0F"/>
+<text x="1067" y="488.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Contrato assinado e</text>
+<text x="1067" y="504.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">pagamento efetuado</text>
+<rect x="1103.0" y="452.0" width="40" height="18" rx="9" fill="#6BB51E"/><text x="1123.0" y="465.5" font-size="11" font-weight="700" fill="#0b1405" text-anchor="middle">novo</text>
+<path d="M964 492 L987 492" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<rect x="1167.0" y="461.0" width="156" height="62" rx="7" fill="#fff" stroke="#4E9A0F" stroke-width="2.5"/>
+<rect x="1167.0" y="461.0" width="6" height="62" rx="2" fill="#4E9A0F"/>
+<text x="1247" y="488.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Cadastra o</text>
+<text x="1247" y="504.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">cliente no CRM</text>
+<rect x="1283.0" y="452.0" width="40" height="18" rx="9" fill="#6BB51E"/><text x="1303.0" y="465.5" font-size="11" font-weight="700" fill="#0b1405" text-anchor="middle">novo</text>
+<path d="M1143 492 L1167 492" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<rect x="1156.0" y="561.0" width="178" height="66" rx="7" fill="#fff" stroke="#4E9A0F" stroke-width="2.5"/>
+<rect x="1156.0" y="561.0" width="6" height="66" rx="2" fill="#4E9A0F"/>
+<text x="1247" y="582.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Agenda a 1ª reunião</text>
+<text x="1247" y="598.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">na agenda da Implantação,</text>
+<text x="1247" y="614.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">com resumo no card</text>
+<rect x="1294.0" y="552.0" width="40" height="18" rx="9" fill="#6BB51E"/><text x="1314.0" y="565.5" font-size="11" font-weight="700" fill="#0b1405" text-anchor="middle">novo</text>
+<path d="M1245 523 L1245 561" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<rect x="965.0" y="654.0" width="200" height="82" rx="7" fill="#fff" stroke="#2563EB" stroke-width="2.5"/>
+<rect x="965.0" y="654.0" width="6" height="82" rx="2" fill="#2563EB"/>
+<text x="1067" y="675.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Recebe os dados do cliente:</text>
+<text x="1067" y="691.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">gestão documental, controle</text>
+<text x="1067" y="707.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">do contrato, cobrança</text>
+<text x="1067" y="723.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">e renovação</text>
+<rect x="1125.0" y="645.0" width="40" height="18" rx="9" fill="#6BB51E"/><text x="1145.0" y="658.5" font-size="11" font-weight="700" fill="#0b1405" text-anchor="middle">novo</text>
+<path d="M1065 523 L1065 654.0" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<text x="1057" y="604" font-size="11.5" font-style="italic" fill="#555" text-anchor="end">passa os dados</text>
+<path d="M1600 832.0 L1667.0 874.0 L1600 916.0 L1533.0 874.0 Z" fill="#fff" stroke="#0D9488" stroke-width="2.5"/>
+<text x="1600" y="870.5" font-size="12" font-weight="400" fill="#111" text-anchor="middle">Precisa de</text>
+<text x="1600" y="886.5" font-size="12" font-weight="400" fill="#111" text-anchor="middle">personalização?</text>
+<rect x="1637.0" y="829.0" width="40" height="18" rx="9" fill="#6BB51E"/><text x="1657.0" y="842.5" font-size="11" font-weight="700" fill="#0b1405" text-anchor="middle">novo</text>
+<path d="M1334 594 L1440 594 L1440 874.0 L1533 874.0" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<rect x="1690.0" y="756.0" width="200" height="76" rx="7" fill="#fff" stroke="#0D9488" stroke-width="2.5"/>
+<rect x="1690.0" y="756.0" width="6" height="76" rx="2" fill="#0D9488"/>
+<text x="1792" y="774.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Reunião de personalização</text>
+<text x="1792" y="790.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">(se necessária): ajustes</text>
+<text x="1792" y="806.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">específicos para a</text>
+<text x="1792" y="822.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">necessidade do cliente</text>
+<rect x="1850.0" y="747.0" width="40" height="18" rx="9" fill="#6BB51E"/><text x="1870.0" y="760.5" font-size="11" font-weight="700" fill="#0b1405" text-anchor="middle">novo</text>
+<path d="M1600 832.0 L1600 794.0 L1690 794.0" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<text x="1608" y="786.0" font-size="11.5" font-style="italic" fill="#555" text-anchor="start">sim</text>
+<rect x="1925.0" y="763.0" width="150" height="62" rx="7" fill="#fff" stroke="#0D9488" stroke-width="2.5"/>
+<rect x="1925.0" y="763.0" width="6" height="62" rx="2" fill="#0D9488"/>
+<text x="2002" y="790.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Realizar</text>
+<text x="2002" y="806.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">integrações</text>
+<rect x="2035.0" y="754.0" width="40" height="18" rx="9" fill="#6BB51E"/><text x="2055.0" y="767.5" font-size="11" font-weight="700" fill="#0b1405" text-anchor="middle">novo</text>
+<path d="M1890 794.0 L1925 794.0" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<rect x="2090.0" y="834.0" width="190" height="80" rx="7" fill="#fff" stroke="#0D9488" stroke-width="2.5"/>
+<rect x="2090.0" y="834.0" width="6" height="80" rx="2" fill="#0D9488"/>
+<text x="2187" y="854.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Reunião de implantação:</text>
+<text x="2187" y="870.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">configura a conta,</text>
+<text x="2187" y="886.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">cadastra a frota e</text>
+<text x="2187" y="902.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">treina a equipe</text>
+<rect x="2240.0" y="825.0" width="40" height="18" rx="9" fill="#6BB51E"/><text x="2260.0" y="838.5" font-size="11" font-weight="700" fill="#0b1405" text-anchor="middle">novo</text>
+<path d="M2075 794.0 L2185 794.0 L2185 834.0" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<path d="M1667 874.0 L2090 874.0" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<text x="1880" y="866.0" font-size="11.5" font-style="italic" fill="#555" text-anchor="middle">não: segue direto para a implantação</text>
+<rect x="2501.0" y="1022.0" width="156" height="62" rx="7" fill="#fff" stroke="#7C3AED" stroke-width="2.5"/>
+<rect x="2501.0" y="1022.0" width="6" height="62" rx="2" fill="#7C3AED"/>
+<text x="2581" y="1041.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Acompanha o uso</text>
+<text x="2581" y="1057.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">e os resultados</text>
+<text x="2581" y="1073.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">do cliente</text>
+<rect x="2305.0" y="841.0" width="170" height="66" rx="7" fill="#fff" stroke="#0D9488" stroke-width="2.5"/>
+<rect x="2305.0" y="841.0" width="6" height="66" rx="2" fill="#0D9488"/>
+<text x="2392" y="862.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Cliente implantado:</text>
+<text x="2392" y="878.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">colocar cliente na</text>
+<text x="2392" y="894.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">trilha de CS</text>
+<rect x="2435.0" y="832.0" width="40" height="18" rx="9" fill="#6BB51E"/><text x="2455.0" y="845.5" font-size="11" font-weight="700" fill="#0b1405" text-anchor="middle">novo</text>
+<path d="M2280 874.0 L2305 874.0" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<path d="M2475 874.0 L2579 874.0 L2579 1022.0" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<text x="2587" y="934.0" font-size="11.5" font-style="italic" fill="#555" text-anchor="start">passa ao CS</text>
+<rect x="2490.0" y="664.0" width="178" height="62" rx="7" fill="#fff" stroke="#2563EB" stroke-width="2.5"/>
+<rect x="2490.0" y="664.0" width="6" height="62" rx="2" fill="#2563EB"/>
+<text x="2581" y="683.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Cobrança mensal</text>
+<text x="2581" y="699.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">(quem cobra é o financeiro,</text>
+<text x="2581" y="715.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">não o CS)</text>
+<rect x="2628.0" y="655.0" width="40" height="18" rx="9" fill="#6BB51E"/><text x="2648.0" y="668.5" font-size="11" font-weight="700" fill="#0b1405" text-anchor="middle">novo</text>
+<path d="M1165 695.0 L2490 695.0" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<text x="1180" y="687.0" font-size="11.5" font-style="italic" fill="#555" text-anchor="start">contrato ativo</text>
+<rect x="2696.0" y="172.0" width="156" height="58" rx="29.0" fill="#fff" stroke="#6B7280" stroke-width="2.5"/>
+<text x="2774" y="197.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Relata problema</text>
+<text x="2774" y="213.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">ou pedido</text>
+<rect x="2696.0" y="1022.0" width="156" height="62" rx="7" fill="#fff" stroke="#7C3AED" stroke-width="2.5"/>
+<rect x="2696.0" y="1022.0" width="6" height="62" rx="2" fill="#7C3AED"/>
+<text x="2776" y="1041.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Recebe, abre o</text>
+<text x="2776" y="1057.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">chamado no Suporte</text>
+<text x="2776" y="1073.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">e dá o retorno</text>
+<path d="M2657 1053.0 L2696 1053.0" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<path d="M2754 230.0 L2754 1022.0" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<rect x="2696.0" y="1140.0" width="156" height="62" rx="7" fill="#fff" stroke="#DB2777" stroke-width="2.5"/>
+<rect x="2696.0" y="1140.0" width="6" height="62" rx="2" fill="#DB2777"/>
+<text x="2776" y="1159.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Suporte resolve;</text>
+<text x="2776" y="1175.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">se precisar,</text>
+<text x="2776" y="1191.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">o Dev corrige</text>
+<path d="M2754 1084.0 L2754 1140.0" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<path d="M2794 1140.0 L2794 1084.0" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<text x="2862" y="1161.0" font-size="11.5" font-style="italic" fill="#555">caso grave: o CS pode deixar o</text><text x="2862" y="1177.0" font-size="11.5" font-style="italic" fill="#555">cliente falar direto com o Suporte</text>
+<rect x="2889.0" y="871.0" width="150" height="46" rx="7" fill="#fff" stroke="#0D9488" stroke-width="2.5"/>
+<rect x="2889.0" y="871.0" width="6" height="46" rx="2" fill="#0D9488"/>
+<text x="2966" y="898.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Novo treinamento</text>
+<rect x="2999.0" y="862.0" width="40" height="18" rx="9" fill="#6BB51E"/><text x="3019.0" y="875.5" font-size="11" font-weight="700" fill="#0b1405" text-anchor="middle">novo</text>
+<path d="M2804 1022.0 L2804 954.0 L2964 954.0 L2964 917.0" fill="none" stroke="#9CA3AF" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arg)"/>
+<text x="2819" y="970.0" font-size="11.5" font-style="italic" fill="#9CA3AF" text-anchor="start">se for dúvida de uso</text>
+<rect x="3066.0" y="664.0" width="156" height="62" rx="7" fill="#fff" stroke="#2563EB" stroke-width="2.5"/>
+<rect x="3066.0" y="664.0" width="6" height="62" rx="2" fill="#2563EB"/>
+<text x="3146" y="683.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Avisa o CS:</text>
+<text x="3146" y="699.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">contrato perto</text>
+<text x="3146" y="715.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">do fim</text>
+<rect x="3182.0" y="655.0" width="40" height="18" rx="9" fill="#6BB51E"/><text x="3202.0" y="668.5" font-size="11" font-weight="700" fill="#0b1405" text-anchor="middle">novo</text>
+<path d="M2668 695.0 L3066 695.0" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<rect x="3066.0" y="1022.0" width="156" height="62" rx="7" fill="#fff" stroke="#7C3AED" stroke-width="2.5"/>
+<rect x="3066.0" y="1022.0" width="6" height="62" rx="2" fill="#7C3AED"/>
+<text x="3146" y="1049.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Conduz a</text>
+<text x="3146" y="1065.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">renovação</text>
+<path d="M3144 726.0 L3144 1022.0" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<path d="M3329 1016.0 L3385.0 1053.0 L3329 1090.0 L3273.0 1053.0 Z" fill="#fff" stroke="#7C3AED" stroke-width="2.5"/>
+<text x="3329" y="1057.5" font-size="12" font-weight="400" fill="#111" text-anchor="middle">Renova?</text>
+<path d="M3222 1053.0 L3273 1053.0" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<rect x="3251.0" y="172.0" width="156" height="58" rx="29.0" fill="#fff" stroke="#6B7280" stroke-width="2.5"/>
+<text x="3329" y="197.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Segue cliente:</text>
+<text x="3329" y="213.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">novo ciclo</text>
+<path d="M3329 1016.0 L3329 230.0" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<text x="3336" y="1003.0" font-size="11.5" font-style="italic" fill="#555" text-anchor="start">sim</text>
+<rect x="3436.0" y="1022.0" width="156" height="62" rx="7" fill="#fff" stroke="#7C3AED" stroke-width="2.5"/>
+<rect x="3436.0" y="1022.0" width="6" height="62" rx="2" fill="#7C3AED"/>
+<text x="3516" y="1049.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Registra o</text>
+<text x="3516" y="1065.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">motivo da saída</text>
+<path d="M3385 1053.0 L3436 1053.0" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<text x="3394" y="1045.0" font-size="11.5" font-style="italic" fill="#555" text-anchor="start">não</text>
+<rect x="3436.0" y="664.0" width="156" height="62" rx="7" fill="#fff" stroke="#2563EB" stroke-width="2.5"/>
+<rect x="3436.0" y="664.0" width="6" height="62" rx="2" fill="#2563EB"/>
+<text x="3516" y="691.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">Encerra a</text>
+<text x="3516" y="707.5" font-size="13" font-weight="400" fill="#111" text-anchor="middle">cobrança</text>
+<path d="M3514 1022.0 L3514 726.0" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ark)"/>
+<rect x="174" y="1252" width="40" height="24" rx="5" fill="#fff" stroke="#333" stroke-width="2"/><text x="222" y="1269" font-size="13" fill="#333">Etapa</text>
+<path d="M320 1252 L340 1264 L320 1276 L300 1264 Z" fill="#fff" stroke="#333" stroke-width="2"/><text x="350" y="1269" font-size="13" fill="#333">Decisão</text>
+<rect x="436" y="1255" width="40" height="18" rx="9" fill="#6BB51E"/><text x="456" y="1268.5" font-size="11" font-weight="700" fill="#0b1405" text-anchor="middle">novo</text>
+<text x="482" y="1269" font-size="13" fill="#333">Mudou ou entrou nesta versão</text>
+<line x1="690" y1="1264" x2="730" y2="1264" stroke="#9CA3AF" stroke-width="1.8" stroke-dasharray="6 5"/><text x="738" y="1269" font-size="13" fill="#333">Caminho de exceção</text>
+</svg>
