@@ -285,10 +285,9 @@ function decisoes(){
 const st = () => { try { return JSON.parse(localStorage.getItem("frotak-decisoes") || "{}"); } catch (e) { return {}; } };
 const m = st(), ok = d => d.resolvido || !!m[d.id];
 const n = D.decisoes.filter(ok).length;
-const cls = s => s === "Em aberto" ? "pend" : s === "Controverso" ? "st-validacao" : "done";
-return `<h1>Decisões</h1><p class="sub">Pontos que ficaram em aberto ou geraram debate na reunião de validação da jornada do cliente. <b>${n} de ${D.decisoes.length}</b> resolvidos.</p>
-<div class="scroll"><table class="stack dec"><thead><tr><th>#</th><th>Ponto</th><th>Situação</th><th>O que pesa</th><th>Sugestão</th><th>Resolvido</th></tr></thead><tbody>
-${D.decisoes.map(d => `<tr class="${ok(d) ? "ok" : ""}"><td data-l="#">${d.id}</td><td data-l="Ponto"><b>${esc(d.ponto)}</b></td><td data-l="Situação"><span class="pill ${ok(d) ? "done" : cls(d.situacao)}">${ok(d) ? "Resolvido" : esc(d.situacao)}</span></td><td data-l="O que pesa">${esc(d.pesa)}</td><td data-l="Sugestão">${esc(d.sugestao)}</td><td data-l="Resolvido"><input type="checkbox" class="chk" data-dec="${d.id}" ${ok(d) ? "checked" : ""} ${d.resolvido ? "disabled" : ""} aria-label="Marcar como resolvido"></td></tr>`).join("")}</tbody></table></div>`;
+return `<h1>Decisões</h1><p class="sub">Decisões que ficaram em aberto na reunião de validação da jornada do cliente. <b>${n} de ${D.decisoes.length}</b> resolvidas.</p>
+<div class="scroll"><table class="stack dec"><thead><tr><th>#</th><th>Decisão</th><th>O que se discutiu</th><th>Recomendação</th><th>Quem decide</th><th>Resolvido</th></tr></thead><tbody>
+${D.decisoes.map(d => `<tr class="${ok(d) ? "ok" : ""}"><td data-l="#">${d.id}</td><td data-l="Decisão"><b>${esc(d.ponto)}</b>${ok(d) ? `<br><span class="pill done" style="margin-top:6px">Resolvido</span>` : ""}</td><td data-l="Discutiu">${esc(d.discutiu)}</td><td data-l="Recomendação">${esc(d.sugestao)}</td><td data-l="Quem decide">${esc(d.quem)}</td><td data-l="Resolvido"><input type="checkbox" class="chk" data-dec="${d.id}" ${ok(d) ? "checked" : ""} ${d.resolvido ? "disabled" : ""} aria-label="Marcar como resolvido"></td></tr>`).join("")}</tbody></table></div>`;
 }
 function rotinas(){
   const rs = D.rotinas.filter(r => r.existe || D.exibir.rotinasNovas);
