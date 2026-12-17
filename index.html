@@ -156,6 +156,16 @@ footer b{color:var(--green);font-size:18px;letter-spacing:-.03em;margin-right:10
 @media(max-width:560px){.stack td:has(.tl){display:block}.stack td:has(.tl)::before{display:block}}
 .nw{white-space:nowrap}.feitos{font-size:12px;color:var(--soft);margin-top:-4px}
 .dec .chk{width:20px;height:20px;accent-color:#6BB51E;cursor:pointer}.dec tr.ok td{color:var(--soft)}.dec td:first-child{font-variant-numeric:tabular-nums;color:var(--soft)}
+.cal{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.calh{display:grid;grid-template-columns:48px repeat(5,minmax(0,1fr));background:var(--black);color:#fff;font-size:14px}
+.calh b{padding:10px 8px;text-align:center;font-weight:700}
+.calb{display:grid;grid-template-columns:48px repeat(5,minmax(0,1fr));position:relative;margin:10px 0}
+.calt{position:relative}.calt span{position:absolute;right:8px;transform:translateY(-50%);font-size:12px;color:var(--soft)}
+.cald{position:relative;border-left:1px solid var(--line)}.cald i{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+.cale{position:absolute;left:4px;right:4px;background:color-mix(in srgb,var(--green) 18%,var(--bg));border-left:4px solid var(--green);border-radius:6px;padding:6px 8px;overflow:hidden;font-size:13px;line-height:1.3}
+.cale b{display:block;font-size:13px}.cale span{color:var(--soft);font-size:12px}
+.calm{display:none}.calm h3{margin:14px 0 4px}.calm p{margin:4px 0;font-size:15px}
+@media(max-width:700px){.cal{display:none}.calm{display:block}}
 </style>
 </head>
 <body>
@@ -290,10 +300,20 @@ return `<h1>Decisões</h1><p class="sub">Decisões que ficaram em aberto na reun
 ${D.decisoes.map(d => `<tr class="${ok(d) ? "ok" : ""}"><td data-l="#">${d.id}</td><td data-l="Decisão"><b>${esc(d.ponto)}</b>${ok(d) ? `<br><span class="pill done" style="margin-top:6px">Resolvido</span>` : ""}</td><td data-l="Discutiu">${esc(d.discutiu)}</td><td data-l="Recomendação">${esc(d.sugestao)}</td><td data-l="Quem decide">${esc(d.quem)}</td><td data-l="Resolvido"><input type="checkbox" class="chk" data-dec="${d.id}" ${ok(d) ? "checked" : ""} ${d.resolvido ? "disabled" : ""} aria-label="Marcar como resolvido"></td></tr>`).join("")}</tbody></table></div>`;
 }
 function rotinas(){
-  const rs = D.rotinas.filter(r => r.existe || D.exibir.rotinasNovas);
-  return `<h1>Rotinas de gestão</h1><p class="sub">As reuniões que a Frotak já tem hoje, conforme o levantamento. Nas próximas etapas, cada uma ganha pauta fixa e objetivo claro.</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>Rotina</th><th>Quando</th><th>Quem participa</th></tr></thead><tbody>
-  ${rs.map(r => `<tr><td data-l="Rotina"><b>${esc(r.nome)}</b></td><td data-l="Quando">${esc(r.quando)}</td><td data-l="Quem">${esc(r.quem)}</td></tr>`).join("")}</tbody></table></div>`;
+const rs = D.rotinas.filter(r => r.existe || D.exibir.rotinasNovas);
+const DIAS = ["Segunda","Terça","Quarta","Quinta","Sexta"], H0 = 8, H1 = 18, PX = 52;
+const h = t => { const [a,b] = t.split(":").map(Number); return a + b/60; };
+const fh = t => t.replace(":00","h").replace(":","h");
+const quando = r => r.dia ? `${DIAS[r.dia-1]}, ${fh(r.ini)} às ${fh(r.fim)}` : esc(r.quando || "");
+const ev = rs.filter(r => r.dia);
+const horas = []; for (let x = H0; x <= H1; x++) horas.push(x);
+return `<h1>Rotinas de gestão</h1><p class="sub">As reuniões fixas da semana. Nas próximas etapas, cada uma ganha pauta fixa e objetivo claro.</p>
+${ev.length ? `<div class="cal"><div class="calh"><span></span>${DIAS.map(d => `<b>${d}</b>`).join("")}</div>
+<div class="calb" style="height:${(H1-H0)*PX}px"><div class="calt">${horas.map(x => `<span style="top:${(x-H0)*PX}px">${x}h</span>`).join("")}</div>
+${DIAS.map((d,i) => `<div class="cald">${horas.slice(0,-1).map(x => `<i style="top:${(x-H0)*PX}px"></i>`).join("")}${ev.filter(r => r.dia === i+1).map(r => `<div class="cale" style="top:${(h(r.ini)-H0)*PX}px;height:${(h(r.fim)-h(r.ini))*PX-4}px"><b>${esc(r.nome)}</b><span>${fh(r.ini)}–${fh(r.fim)} · ${esc(r.quem)}</span></div>`).join("")}</div>`).join("")}</div></div>` : ""}
+<div class="calm">${DIAS.map((d,i) => { const e = ev.filter(r => r.dia === i+1); return e.length ? `<div><h3>${d}</h3>${e.map(r => `<p><b>${fh(r.ini)}–${fh(r.fim)}</b> ${esc(r.nome)} <span class="lock">· ${esc(r.quem)}</span></p>`).join("")}</div>` : ""; }).join("")}</div>
+<section class="sec"><h2>Lista das reuniões</h2><div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Rotina</th><th>Quando</th><th>Quem participa</th></tr></thead><tbody>
+${rs.map(r => `<tr><td data-l="Rotina"><b>${esc(r.nome)}</b></td><td data-l="Quando">${quando(r)}</td><td data-l="Quem">${esc(r.quem)}</td></tr>`).join("")}</tbody></table></div></section>`;
 }
 
 const VIEWS = {"visao-geral":visao, jornada, fluxos, rotinas};
