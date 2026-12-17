@@ -155,6 +155,7 @@ footer b{color:var(--green);font-size:18px;letter-spacing:-.03em;margin-right:10
 .tl{margin:0;padding-left:18px}.tl li{margin:2px 0}
 @media(max-width:560px){.stack td:has(.tl){display:block}.stack td:has(.tl)::before{display:block}}
 .nw{white-space:nowrap}.feitos{font-size:12px;color:var(--soft);margin-top:-4px}
+.dec .chk{width:20px;height:20px;accent-color:#6BB51E;cursor:pointer}.dec tr.ok td{color:var(--soft)}.dec td:first-child{font-variant-numeric:tabular-nums;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -167,6 +168,7 @@ footer b{color:var(--green);font-size:18px;letter-spacing:-.03em;margin-right:10
       <a href="#fluxos">Fluxos por área</a>
       <a href="#cronograma" id="navcron">Cronograma</a>
       <a href="#rotinas">Rotinas</a>
+<a href="#decisoes" id="navdec">Decisões</a>
     </nav>
   </div>
 </header>
@@ -279,6 +281,15 @@ function cronograma(){
   <section class="sec"><h2>Como cada fluxo é feito</h2><div class="passos" style="margin-top:14px">${D.passos.map((p,i) => `<div class="passo"><b>${i+1}. ${esc(p.nome)}</b><span>${esc(p.desc)}</span></div>`).join("")}</div></section>`;
 }
 
+function decisoes(){
+const st = () => { try { return JSON.parse(localStorage.getItem("frotak-decisoes") || "{}"); } catch (e) { return {}; } };
+const m = st(), ok = d => d.resolvido || !!m[d.id];
+const n = D.decisoes.filter(ok).length;
+const cls = s => s === "Em aberto" ? "pend" : s === "Controverso" ? "st-validacao" : "done";
+return `<h1>Decisões</h1><p class="sub">Pontos que ficaram em aberto ou geraram debate na reunião de validação da jornada do cliente. <b>${n} de ${D.decisoes.length}</b> resolvidos.</p>
+<div class="scroll"><table class="stack dec"><thead><tr><th>#</th><th>Ponto</th><th>Situação</th><th>O que pesa</th><th>Sugestão</th><th>Resolvido</th></tr></thead><tbody>
+${D.decisoes.map(d => `<tr class="${ok(d) ? "ok" : ""}"><td data-l="#">${d.id}</td><td data-l="Ponto"><b>${esc(d.ponto)}</b></td><td data-l="Situação"><span class="pill ${ok(d) ? "done" : cls(d.situacao)}">${ok(d) ? "Resolvido" : esc(d.situacao)}</span></td><td data-l="O que pesa">${esc(d.pesa)}</td><td data-l="Sugestão">${esc(d.sugestao)}</td><td data-l="Resolvido"><input type="checkbox" class="chk" data-dec="${d.id}" ${ok(d) ? "checked" : ""} ${d.resolvido ? "disabled" : ""} aria-label="Marcar como resolvido"></td></tr>`).join("")}</tbody></table></div>`;
+}
 function rotinas(){
   const rs = D.rotinas.filter(r => r.existe || D.exibir.rotinasNovas);
   return `<h1>Rotinas de gestão</h1><p class="sub">As reuniões que a Frotak já tem hoje, conforme o levantamento. Nas próximas etapas, cada uma ganha pauta fixa e objetivo claro.</p>
@@ -287,6 +298,7 @@ function rotinas(){
 }
 
 const VIEWS = {"visao-geral":visao, jornada, fluxos, rotinas};
+if (D.exibir.decisoes && D.decisoes && D.decisoes.length) VIEWS.decisoes = decisoes; else document.getElementById("navdec").remove();
 if (D.exibir.cronograma) VIEWS.cronograma = cronograma; else document.getElementById("navcron").remove();
 const app = document.getElementById("app"), dlg = document.getElementById("dlg");
 function render(){
@@ -299,6 +311,13 @@ function ver(cod){
   document.getElementById("dlgbody").innerHTML = `<button class="close" id="fechar">Fechar</button><h3>${esc(f.nome)}</h3><p class="lock" style="margin:4px 0 12px">Dono: ${esc(f.dono)} · ${esc(nomeSt(f.status))}</p><div class="figbox"><img src="${esc(f.desenho)}" alt="${esc(f.nome)}"></div>`;
   try { dlg.showModal(); } catch (e) { dlg.setAttribute("open", ""); }
 }
+document.addEventListener("change", e => {
+const c = e.target.closest("[data-dec]"); if (!c) return;
+let m = {}; try { m = JSON.parse(localStorage.getItem("frotak-decisoes") || "{}"); } catch (x) {}
+if (c.checked) m[c.dataset.dec] = 1; else delete m[c.dataset.dec];
+try { localStorage.setItem("frotak-decisoes", JSON.stringify(m)); } catch (x) {}
+render();
+});
 document.addEventListener("click", e => {
   const v = e.target.closest("[data-ver]"); if (v) { ver(v.dataset.ver); return; }
   const b = e.target.closest("[data-filtro]"); if (b) { filtro = b.dataset.filtro; render(); return; }
